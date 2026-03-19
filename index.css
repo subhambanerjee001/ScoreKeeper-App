@@ -1,0 +1,282 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&amp;display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Digital-7&amp;display=swap');
+
+/* Animated Cricket Field Background */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+  background: #0a0a0a; /* Pure black base */
+}
+
+/* Subtle particles - minimal */
+body::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(1px 1px at 50px 100px, rgba(0,255,204,0.1), transparent);
+  background-repeat: repeat;
+  background-size: 300px 200px;
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+
+
+
+
+@keyframes particlesFloat {
+  0% { transform: translateY(0) rotate(0deg); }
+  100% { transform: translateY(-100vh) rotate(360deg); }
+}
+
+@keyframes fieldWave {
+  0% { transform: translateX(-50%) scaleX(1); }
+  100% { transform: translateX(-50%) scaleX(1.05); }
+}
+
+/* Main Container - Glassmorphism Card on #root */
+#root {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(15px);
+  border-radius: 25px;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  box-shadow:
+    0 20px 40px rgba(0,0,0,0.25),
+    inset 0 1px 0 rgba(255,255,255,0.3);
+  animation: cardBreathe 6s ease-in-out infinite alternate;
+  border: 1px solid rgba(255,255,255,0.08);
+  max-width: 450px;
+  width: 90vw;
+}
+
+@keyframes cardBreathe {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.01); }
+}
+
+/* Title */
+h1 {
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.05em;
+  margin-bottom: 1rem;
+}
+
+@keyframes titleBounce {
+  0% { transform: translateY(0) scale(1); }
+  100% { transform: translateY(-4px) scale(1.02); }
+}
+
+/* Score Display - Digital Scoreboard */
+p {
+  font-family: 'Digital-7', monospace;
+  font-size: clamp(3rem, 8vw, 5rem);
+  font-weight: 700;
+  color: #00ffcc;
+  line-height: 1.1;
+  margin: 1rem 0 2rem;
+  text-shadow:
+    0 0 15px #00ffcc,
+    0 0 25px #00ffcc;
+  animation: scorePulse 3s ease-in-out infinite;
+  letter-spacing: 0.02em;
+  position: relative;
+  overflow: hidden;
+}
+
+p::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  animation: scoreShine 3s infinite;
+}
+
+@keyframes scorePulse {
+  0%, 100% { transform: scale(1); filter: brightness(1); }
+  50% { transform: scale(1.02); filter: brightness(1.1); }
+}
+
+@keyframes scoreShine {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+/* Buttons Container */
+#root > div:only-child { /* In case wrapped later */
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+/* Cricket Ball Buttons */
+button {
+  width: 75px;
+  height: 75px;
+  border: none;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  font-weight: 600;
+  font-family: 'Poppins', sans-serif;
+  cursor: pointer;
+  color: white;
+  position: relative;
+  overflow: hidden;
+  flex: 0 0 auto;
+  transition: all 0.4s ease;
+  box-shadow:
+    0 10px 25px rgba(0,0,0,0.3),
+    inset 0 2px 0 rgba(255,255,255,0.2),
+    inset 0 -2px 8px rgba(0,0,0,0.1);
+}
+
+/* Number buttons gradient */
+button:not(:last-child) {
+  background: linear-gradient(145deg, #667eea 0%, #764ba2 100%);
+}
+
+/* Wicket button */
+button:last-child {
+  background: linear-gradient(145deg, #ff416c, #ff4b2b);
+}
+
+/* Common button animations */
+button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.5);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+button:active::before {
+  width: 300px;
+  height: 300px;
+}
+
+button::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transition: left 0.6s;
+}
+
+button:hover::after {
+  left: 100%;
+}
+
+/* Idle float */
+button:nth-child(odd) { animation: float1 3s ease-in-out infinite; }
+button:nth-child(even) { animation: float2 3s ease-in-out infinite reverse; }
+
+@keyframes float1 {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes float2 {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+button:hover {
+  transform: translateY(-10px) scale(1.05) !important;
+  box-shadow:
+    0 20px 40px rgba(0,0,0,0.4),
+    0 0 30px rgba(255,255,255,0.4);
+}
+
+button:active {
+  transform: translateY(-5px) scale(0.95) !important;
+  transition: transform 0.1s;
+}
+
+@keyframes buttonRotate {
+  100% { transform: rotate(360deg); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  #root {
+    padding: 2rem 1.5rem;
+    margin: 1rem;
+  }
+  
+  button {
+    width: 70px;
+    height: 70px;
+    font-size: 1.4rem;
+  }
+  
+  p {
+    font-size: 5rem;
+  }
+  
+  #root > *:not(button) {
+    margin-bottom: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  button {
+    width: 65px;
+    height: 65px;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Focus for accessibility */
+button:focus {
+  outline: 3px solid #00ffcc;
+  outline-offset: 4px;
+}
+
+/* Cricket ball seam effect */
+button::after {
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 10px,
+    rgba(255,255,255,0.3) 10px,
+    rgba(255,255,255,0.3) 12px
+  );
+}
