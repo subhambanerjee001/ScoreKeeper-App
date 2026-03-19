@@ -1,70 +1,153 @@
-# Getting Started with Create React App
+# 🏏 React Score Keeper
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A simple and interactive **Cricket Score Keeper** built using **React.js**.
+This application allows users to track **runs and wickets** in real time with an animated and responsive UI.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## 🚀 Features
 
-### `npm start`
+* 📊 Live cricket score tracking
+* ➕ Add runs (0,1,2,3,4,6)
+* ❌ Add wickets
+* 🛑 Automatically stops scoring after **10 wickets**
+* 🎨 Modern animated UI with hover effects
+* ⚡ Built with **React Hooks (useState)**
+* 📱 Responsive layout
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+---
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## 🖥️ Demo
 
-### `npm test`
+You can check the live project here:
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+🔗 
 
-### `npm run build`
+---
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## 📂 Project Structure
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```
+Score-Keeper
+│
+├── src
+│   ├── components
+│   │   └── ScoreKeeper.jsx
+│   │
+│   ├── styles
+│   │   └── ScoreKeeper.css
+│   │
+│   ├── App.js
+│   └── index.js
+│
+└── package.json
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+---
 
-### `npm run eject`
+## ⚙️ Installation
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Clone the repository:
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```bash
+git clone https://github.com/yourusername/score-keeper.git
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+Move to the project folder:
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+```bash
+cd score-keeper
+```
 
-## Learn More
+Install dependencies:
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+```bash
+npm install
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+Run the project:
 
-### Code Splitting
+```bash
+npm start
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+The app will run at:
 
-### Analyzing the Bundle Size
+```
+http://localhost:3000
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+---
 
-### Making a Progressive Web App
+## 🧠 How It Works
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+The application uses **React's `useState` hook** to manage two states:
 
-### Advanced Configuration
+* **Runs**
+* **Wickets**
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+### Logic
 
-### Deployment
+* Runs increase when run buttons are clicked.
+* Wickets increase when **W** button is pressed.
+* Once **10 wickets** are reached, scoring stops.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+Example logic:
 
-### `npm run build` fails to minify
+```javascript
+const [runs, setRuns] = useState(0);
+const [wickets, setWickets] = useState(0);
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+---
+
+## 🎨 UI Features
+
+* Animated gradient background
+* Glassmorphism design
+* Hover button animations
+* Responsive scoreboard display
+
+---
+
+## 🛠️ Built With
+
+* **React.js**
+* **JavaScript (ES6)**
+* **CSS3 Animations**
+* **HTML5**
+
+---
+
+## 📸 Preview
+
+```
+Score: 45 / 3
+
+[0] [1] [2] [3]
+[4] [6] [W]
+```
+
+---
+
+## 🌟 Future Improvements
+
+* Overs tracking
+* Player scorecard
+* Ball history
+* Match summary
+* Dark / light mode
+* Cricket sound effects
+
+---
+
+## 👨‍💻 Author
+
+**Subham Banerjee**
+B.Tech CSE Student
+
+---
+
+## 📜 License
+
+This project is open source and free to use.
